@@ -454,7 +454,54 @@ void Network::printStats() const {
     std::cout << "Names in index: " << index_.size() << std::endl;
 }
 
-// EXTRA CREDIT. Replace the line below. See the assignment PDF, Section 9.
+// EXTRA CREDIT. Print information about the name hash table.
 void Network::hashReport() const {
-    std::cout << "Extra credit not done." << std::endl;
+    std::cout << "Names: " << index_.size() << std::endl;
+    std::cout << "Buckets: " << index_.bucket_count() << std::endl;
+    std::cout << "Load factor: " << index_.load_factor() << std::endl;
+
+    std::size_t longestChain = 0;
+
+    for (std::size_t bucket = 0;
+         bucket < index_.bucket_count();
+         bucket++) {
+
+        std::size_t chainSize = index_.bucket_size(bucket);
+
+        if (chainSize == 0) {
+            continue;
+        }
+
+        std::cout << "Bucket " << bucket << ": ";
+
+        for (std::size_t i = 0; i < chainSize; i++) {
+            std::cout << "#";
+        }
+
+        std::cout << " ";
+
+        bool firstName = true;
+
+        for (int v = 0; v < graph_.numVertices(); v++) {
+            const std::string& name = people_[v]->getName();
+
+            if (index_.bucket(name) == bucket) {
+                if (!firstName) {
+                    std::cout << " ";
+                }
+
+                std::cout << name;
+                firstName = false;
+            }
+        }
+
+        std::cout << std::endl;
+
+        if (chainSize > longestChain) {
+            longestChain = chainSize;
+        }
+         }
+
+    std::cout << "Longest chain: "
+              << longestChain << std::endl;
 }
