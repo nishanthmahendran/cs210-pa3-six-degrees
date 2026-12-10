@@ -11,10 +11,10 @@
 //   - New neighbors go at the FRONT of a chain.
 class Graph {
 private:
-    Node<int>** adj_;     // an array of capacity_ chain heads
-    int capacity_;        // the most vertices this graph can hold
-    int numVertices_;     // how many vertices have been added
-    int numEdges_;        // how many friendships (each counted once)
+    Node<int>** adj_;
+    int capacity_;
+    int numVertices_;
+    int numEdges_;
 
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
@@ -33,10 +33,8 @@ public:
 
             while (current != nullptr) {
                 Node<int>* next = current->next;
-
                 delete current->data;
                 delete current;
-
                 current = next;
             }
         }
@@ -44,9 +42,20 @@ public:
         delete[] adj_;
     }
 
+    // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
+    int addVertex() {
+        if (numVertices_ == capacity_) {
+            return -1;
+        }
+
+        numVertices_++;
+        return numVertices_ - 1;
+    }
+
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
-        if (a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_) {
+        if (a < 0 || a >= numVertices_ ||
+            b < 0 || b >= numVertices_) {
             return false;
         }
 
@@ -73,7 +82,7 @@ public:
             b < 0 || b >= numVertices_ ||
             a == b) {
             return false;
-            }
+        }
 
         if (hasEdge(a, b)) {
             return false;
@@ -94,14 +103,31 @@ public:
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v < 0 || v >= numVertices_) {
+            return 0;
+        }
+
+        int count = 0;
+        Node<int>* current = adj_[v];
+
+        while (current != nullptr) {
+            count++;
+            current = current->next;
+        }
+
+        return count;
     }
 
-    // The first node in v's chain. Walk it with ->next. GIVEN.
+    // The first node in v’s chain. Walk it with ->next. GIVEN.
     Node<int>* neighbors(int v) const {
         return adj_[v];
     }
 
-    int numVertices() const { return numVertices_; }
-    int numEdges() const { return numEdges_; }
+    int numVertices() const {
+        return numVertices_;
+    }
+
+    int numEdges() const {
+        return numEdges_;
+    }
 };
