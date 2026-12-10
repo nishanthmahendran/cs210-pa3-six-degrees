@@ -288,12 +288,66 @@ void Network::degreesOfSeparation(const std::string& a,
 //       Error: <name> is not in the network.
 //   - Otherwise print:
 //       Friend suggestions for <name>:
-//     then one line per suggestion, in vertex order (the order people appear in the file):
+//     then one line per suggestion, in vertex order:
 //         <suggestion> (<k> mutual)
-//     where k is how many friends they share with name.
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+    int person = indexOf(name);
+
+    if (person == -1) {
+        std::cout << "Error: " << name
+                  << " is not in the network." << std::endl;
+        return;
+    }
+
+    int n = graph_.numVertices();
+    int* mutual = new int[n];
+
+    for (int i = 0; i < n; i++) {
+        mutual[i] = 0;
+    }
+
+    Node<int>* friendNode = graph_.neighbors(person);
+
+    while (friendNode != nullptr) {
+        int friendVertex = *friendNode->data;
+        Node<int>* possible = graph_.neighbors(friendVertex);
+
+        while (possible != nullptr) {
+            int candidate = *possible->data;
+
+            if (candidate != person &&
+                !graph_.hasEdge(person, candidate)) {
+                mutual[candidate]++;
+                }
+
+            possible = possible->next;
+        }
+
+        friendNode = friendNode->next;
+    }
+
+    std::cout << "Friend suggestions for "
+              << name << ":" << std::endl;
+
+    bool found = false;
+
+    for (int v = 0; v < n; v++) {
+        if (mutual[v] > 0) {
+            std::cout << "  "
+                      << people_[v]->getName()
+                      << " (" << mutual[v] << " mutual)"
+                      << std::endl;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        std::cout << "  (none)" << std::endl;
+    }
+
+    delete[] mutual;
 }
 
 // ===================== GROUPS =====================
