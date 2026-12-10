@@ -1,1 +1,34 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Naruto Loud ninja who never gives up
+PERSON Sasuke Talented rival who follows his own path
+PERSON Sakura Medical ninja with powerful chakra control
+PERSON Kakashi Relaxed leader who reads during missions
+PERSON Hinata Quiet shinobi with strong determination
+PERSON Kiba Inuzuka clan member who fights beside Akamaru
+PERSON Shino Calm ninja who uses his insect companions
+PERSON Neji Skilled Hyuga fighter who learns to change his fate
+PERSON RockLee Hardworking ninja who relies on taijutsu
+PERSON Shikamaru Strategic thinker who avoids unnecessary work
+PERSON Ino Confident sensor ninja and flower shop owner
+PERSON Choji Loyal friend who loves barbecue and snacks
+PERSON Gaara Kazekage who protects his village
+PERSON Temari Wind user who is tough and practical
+PERSON Kankuro Puppet master from the Sand Village
+PERSON Jiraiya Legendary ninja who trains Naruto
+PERSON Tsunade Medical expert and former Hokage
+
+FRIENDS Naruto Sasuke
+FRIENDS Naruto Sakura
+FRIENDS Sasuke Kakashi
+FRIENDS Sakura Kakashi
+FRIENDS Kakashi Hinata
+FRIENDS Hinata Kiba
+FRIENDS Kiba Shino
+FRIENDS Shino Neji
+FRIENDS Neji RockLee
+FRIENDS RockLee Shikamaru
+FRIENDS Shikamaru Ino
+FRIENDS Ino Choji
+FRIENDS Gaara Temari
+FRIENDS Temari Kankuro
+FRIENDS Kankuro Jiraiya
+FRIENDS Jiraiya Tsunade
