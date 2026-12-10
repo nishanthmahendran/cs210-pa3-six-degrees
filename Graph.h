@@ -28,15 +28,20 @@ public:
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
-    }
+        for (int v = 0; v < capacity_; v++) {
+            Node<int>* current = adj_[v];
 
-    // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
-    int addVertex() {
-        if (numVertices_ == capacity_) {
-            return -1;
+            while (current != nullptr) {
+                Node<int>* next = current->next;
+
+                delete current->data;
+                delete current;
+
+                current = next;
+            }
         }
-        numVertices_++;
-        return numVertices_ - 1;
+
+        delete[] adj_;
     }
 
     // TODO 3: is there an edge between a and b?
